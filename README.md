@@ -22,10 +22,11 @@ Plug in a modem, and place and receive ordinary phone calls from your Linux desk
 
 Both boards can be connected at the same time. Pick the one to call with in the sidebar.
 
-Status: the app is developed and tested against its built-in simulator. The AT
-command sequences and the SIM7600 audio path were worked out on real hardware
-beforehand, but this first release has not yet been run end to end on the
-boards. Please open an issue with the console log if something misbehaves.
+Status: this is a first release. Connecting, status and settings have been checked
+on a real SIM7600G-H; everything else, including calls and call audio from the app,
+has so far only been exercised against the built-in simulator. The AT command
+sequences and the SIM7600 audio path were worked out on both boards beforehand.
+Please open an issue with the console log if something misbehaves.
 
 ## Features
 
