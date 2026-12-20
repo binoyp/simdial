@@ -531,7 +531,8 @@ impl Driver {
                 self.dial_grace = None;
                 true
             } else {
-                line == "RING" || line.starts_with("VOICE CALL:") || line.starts_with("+CIEV:")
+                // The SIM7600 also announces call state changes with unsolicited +CLCC lines.
+                line == "RING" || line.starts_with("VOICE CALL:") || line.starts_with("+CIEV:") || line.starts_with("+CLCC:")
             };
             if poll_now {
                 self.next_call_poll = Instant::now();
