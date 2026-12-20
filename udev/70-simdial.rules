@@ -1,0 +1,28 @@
+# udev rules for SimDial. Install with:
+#
+#   sudo cp udev/70-simdial.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload
+#   sudo udevadm trigger
+#   sudo systemctl restart ModemManager
+#
+# SIM7600 family (USB ID 1e0e:9001)
+# ModemManager claims both AT ports of the modem. SimDial needs one of them,
+# so this tells ModemManager to leave the second AT port (USB interface 3)
+# alone, and gives the AT and audio ports stable names. Mobile data through
+# ModemManager keeps working: it still has the QMI port and the first AT port.
+ACTION=="add|change", SUBSYSTEM=="tty", ATTRS{idVendor}=="1e0e", ATTRS{idProduct}=="9001", ENV{ID_USB_INTERFACE_NUM}=="03", ENV{ID_MM_PORT_IGNORE}="1", SYMLINK+="sim7600-at"
+ACTION=="add|change", SUBSYSTEM=="tty", ATTRS{idVendor}=="1e0e", ATTRS{idProduct}=="9001", ENV{ID_USB_INTERFACE_NUM}=="04", SYMLINK+="sim7600-audio"
+
+# USB-UART bridges used for the A6
+# ModemManager probes unknown serial adapters by sending AT commands through
+# them, which collides with SimDial. Uncomment the line for your bridge, or add
+# one with its own IDs (find them with `lsusb`).
+#
+# Waveshare RP2350-GEEK running a CircuitPython bridge
+ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="10b6", ENV{ID_MM_DEVICE_IGNORE}="1"
+# Silicon Labs CP210x
+#ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", ENV{ID_MM_DEVICE_IGNORE}="1"
+# WCH CH340
+#ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="7523", ENV{ID_MM_DEVICE_IGNORE}="1"
+# FTDI FT232R
+#ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ENV{ID_MM_DEVICE_IGNORE}="1"

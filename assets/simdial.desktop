@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=SimDial
+GenericName=Phone
+Comment=Place and receive calls through a USB or UART cellular modem
+Exec=simdial
+Icon=simdial
+Terminal=false
+Categories=Network;Telephony;
+StartupWMClass=simdial
